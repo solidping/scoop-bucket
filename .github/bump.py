@@ -1,4 +1,4 @@
-"""Bump the bucket manifests to the latest fclairamb/solidping release.
+"""Bump the bucket manifests to the latest solidping/solidping release.
 
 Each manifest maps to its Windows asset and the checksums file listing it.
 When something changed, writes the commit message to the "message" step output.
@@ -11,10 +11,10 @@ MANIFESTS = {
 }
 
 tag = subprocess.check_output(
-    ["gh", "release", "view", "-R", "fclairamb/solidping", "--json", "tagName", "-q", ".tagName"],
+    ["gh", "release", "view", "-R", "solidping/solidping", "--json", "tagName", "-q", ".tagName"],
     text=True).strip()
 version = tag.lstrip("v")
-base = f"https://github.com/fclairamb/solidping/releases/download/{tag}"
+base = f"https://github.com/solidping/solidping/releases/download/{tag}"
 
 bumped = []
 for path, (asset, checksums) in MANIFESTS.items():
